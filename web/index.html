@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="بازی حکم اصیل ایرانی - نسخه آفلاین با هوش مصنوعی سه سطحی و طراحی لوکس ایرانی">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="حکم">
+  <meta name="theme-color" content="#103E3B">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>حکم - بازی اصیل ایرانی</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: #103E3B;
+      color: #F4EBDD;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #19524E 0%, #103E3B 58%, #092826 100%);
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+    #loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-ring {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(198, 161, 91, 0.25);
+      border-top-color: #C6A15B;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-title {
+      margin-top: 18px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #DEC082;
+    }
+    .loading-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #C4B9A6;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loader-ring"></div>
+    <div class="loading-title">حکم</div>
+    <div class="loading-sub">در حال آماده‌سازی میز بازی...</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading-screen');
+      if (el) {
+        el.classList.add('hidden');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

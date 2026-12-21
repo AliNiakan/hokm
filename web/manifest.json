@@ -1,0 +1,37 @@
+{
+    "name": "حکم - بازی اصیل ایرانی",
+    "short_name": "حکم",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#103E3B",
+    "theme_color": "#103E3B",
+    "description": "بازی حکم اصیل ایرانی کاملاً آفلاین با هوش مصنوعی سه سطحی",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "lang": "fa",
+    "dir": "rtl",
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
