@@ -47,11 +47,22 @@ jobs:
           path: hokm-release.apk
           retention-days: 30
 
+      - name: Determine release metadata
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "title=حکم - نسخه اندروید (${GITHUB_REF_NAME})" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=latest" >> "$GITHUB_OUTPUT"
+            echo "title=حکم - آخرین نسخه اندروید" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
-          name: 'حکم - نسخه اندروید (${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'آخرین نسخه' }})'
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.title }}
           body: |
             نسخه نصب‌شدنی اندروید بازی **حکم اصیل ایرانی** (کاملاً آفلاین).
 
