@@ -393,18 +393,25 @@ class _TopHudBar extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 5),
-                if (state.trumpSuit != null)
-                  Text(
-                    '${state.trumpSuit!.symbol} ${compact ? '' : state.trumpSuit!.persianName}',
-                    style: TextStyle(
-                      fontSize: compact ? 15 : 14,
-                      color: state.trumpSuit!.isRed
-                          ? const Color(0xFFFF6B81)
-                          : AppColors.ivory,
-                      fontWeight: FontWeight.w700,
+                if (state.trumpSuit != null) ...[
+                  Image.asset(
+                    suitAssetPath(state.trumpSuit!),
+                    width: compact ? 18 : 20,
+                    height: compact ? 18 : 20,
+                    fit: BoxFit.contain,
+                  ),
+                  if (!compact) ...[
+                    const SizedBox(width: 4),
+                    Text(
+                      state.trumpSuit!.persianName,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        color: AppColors.ivory,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  )
-                else
+                  ],
+                ] else
                   const Text(
                     '؟',
                     style: TextStyle(
@@ -754,10 +761,11 @@ class _TrumpSelectorOverlay extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.workspace_premium_rounded,
-                color: AppColors.goldLight,
-                size: 36,
+              Image.asset(
+                'assets/suits/trump.png',
+                width: 46,
+                height: 46,
+                fit: BoxFit.contain,
               ),
               const SizedBox(height: 8),
               const Text(
@@ -796,15 +804,11 @@ class _TrumpSelectorOverlay extends StatelessWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                suit.symbol,
-                                style: TextStyle(
-                                  fontSize: 30,
-                                  color: suit.isRed
-                                      ? AppColors.cardRed
-                                      : AppColors.cardBlack,
-                                  height: 1.0,
-                                ),
+                              Image.asset(
+                                suitAssetPath(suit),
+                                width: 38,
+                                height: 38,
+                                fit: BoxFit.contain,
                               ),
                               const SizedBox(height: 4),
                               Text(

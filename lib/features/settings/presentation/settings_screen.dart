@@ -249,10 +249,27 @@ class _StyleChoice extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(
-                width: 40,
-                height: 56,
-                child: CustomPaint(
-                  painter: _MiniBackPainter(style: style),
+                width: 44,
+                height: 66,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: style == CardBackStyle.turquoise
+                      ? Image.asset(
+                          'assets/cards/card_back_03.png',
+                          fit: BoxFit.cover,
+                        )
+                      : ColorFiltered(
+                          colorFilter: ColorFilter.mode(
+                            style == CardBackStyle.burgundy
+                                ? AppColors.burgundy.withValues(alpha: 0.42)
+                                : AppColors.gold.withValues(alpha: 0.28),
+                            BlendMode.srcATop,
+                          ),
+                          child: Image.asset(
+                            'assets/cards/card_back_03.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -271,43 +288,4 @@ class _StyleChoice extends StatelessWidget {
       ),
     );
   }
-}
-
-class _MiniBackPainter extends CustomPainter {
-  _MiniBackPainter({required this.style});
-  final CardBackStyle style;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Color bg;
-    switch (style) {
-      case CardBackStyle.turquoise:
-        bg = AppColors.turquoise;
-      case CardBackStyle.burgundy:
-        bg = AppColors.burgundy;
-      case CardBackStyle.gold:
-        bg = AppColors.walnutLight;
-    }
-    final rect = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      const Radius.circular(6),
-    );
-    canvas.drawRRect(rect, Paint()..color = bg);
-    canvas.drawRRect(
-      rect,
-      Paint()
-        ..color = AppColors.gold
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5,
-    );
-    canvas.drawCircle(
-      Offset(size.width / 2, size.height / 2),
-      6,
-      Paint()..color = AppColors.goldLight,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _MiniBackPainter oldDelegate) =>
-      oldDelegate.style != style;
 }

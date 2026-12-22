@@ -27,6 +27,11 @@ flutter:
   assets:
     - assets/fonts/
     - assets/sounds/
+    - assets/cards/
+    - assets/suits/
+    - assets/avatars/
+    - assets/backgrounds/
+    - assets/logos/
 
   fonts:
     - family: Vazirmatn

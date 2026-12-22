@@ -3,7 +3,21 @@ import 'package:hokm/core/constants/app_colors.dart';
 import 'package:hokm/core/utilities/persian_numerals.dart';
 import 'package:hokm/features/game/domain/models/player.dart';
 
-/// نشانگر بازیکن با آواتار الهام‌گرفته از نگارگری ایرانی
+/// مسیر فایل آواتار نگارگری ایرانی هر بازیکن
+String avatarAssetForIndex(int index) {
+  switch (index % 4) {
+    case 0:
+      return 'assets/avatars/avatar_south.png';
+    case 1:
+      return 'assets/avatars/avatar_east.png';
+    case 2:
+      return 'assets/avatars/avatar_north.png';
+    default:
+      return 'assets/avatars/avatar_west.png';
+  }
+}
+
+/// نشانگر بازیکن با آواتار نگارگری ایرانی درون قاب دایره‌ای
 class PersianAvatarWidget extends StatelessWidget {
   const PersianAvatarWidget({
     super.key,
@@ -21,8 +35,9 @@ class PersianAvatarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFriendly = player.team == Team.teamA;
-    final teamColor = isFriendly ? AppColors.turquoiseLight : AppColors.burgundyLight;
-    final avatarSize = compact ? 38.0 : 46.0;
+    final teamColor =
+        isFriendly ? AppColors.turquoiseLight : AppColors.burgundyLight;
+    final avatarSize = compact ? 42.0 : 50.0;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),
@@ -36,8 +51,8 @@ class PersianAvatarWidget extends StatelessWidget {
         border: Border.all(
           color: isActiveTurn
               ? AppColors.goldLight
-              : teamColor.withValues(alpha: 0.55),
-          width: isActiveTurn ? 2.0 : 1.1,
+              : teamColor.withValues(alpha: 0.65),
+          width: isActiveTurn ? 2.0 : 1.2,
         ),
         boxShadow: isActiveTurn
             ? [
@@ -55,30 +70,41 @@ class PersianAvatarWidget extends StatelessWidget {
           Stack(
             clipBehavior: Clip.none,
             children: [
-              SizedBox(
+              Container(
                 width: avatarSize,
                 height: avatarSize,
-                child: CustomPaint(
-                  painter: _MiniatureAvatarPainter(
-                    index: player.avatarIndex,
-                    ringColor: isActiveTurn ? AppColors.gold : teamColor,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.ivory.withValues(alpha: 0.12),
+                  border: Border.all(
+                    color: isActiveTurn ? AppColors.goldLight : teamColor,
+                    width: 2.0,
                   ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  avatarAssetForIndex(player.avatarIndex),
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  filterQuality: FilterQuality.medium,
                 ),
               ),
               if (isHakem)
                 Positioned(
-                  top: -5,
-                  right: -5,
+                  top: -6,
+                  right: -6,
                   child: Container(
+                    width: 20,
+                    height: 20,
                     padding: const EdgeInsets.all(2),
-                    decoration: const BoxDecoration(
-                      color: AppColors.gold,
+                    decoration: BoxDecoration(
+                      color: AppColors.deepTealDark,
                       shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.goldLight, width: 1.2),
                     ),
-                    child: const Icon(
-                      Icons.workspace_premium,
-                      size: 13,
-                      color: AppColors.walnutDark,
+                    child: Image.asset(
+                      'assets/suits/trump.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
@@ -113,83 +139,4 @@ class PersianAvatarWidget extends StatelessWidget {
       ),
     );
   }
-}
-
-/// نقاشی برداری ساده و زیبا با الهام از نگارگری و پوشش سنتی ایرانی
-class _MiniatureAvatarPainter extends CustomPainter {
-  _MiniatureAvatarPainter({required this.index, required this.ringColor});
-
-  final int index;
-  final Color ringColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    final r = size.width / 2;
-
-    final bgColors = [
-      const Color(0xFF165B58), // شما
-      const Color(0xFF6B283A), // تهمینه
-      const Color(0xFF1C6E6A), // سهراب (یار)
-      const Color(0xFF5A3727), // فریدون
-    ];
-    final robeColors = [
-      AppColors.gold,
-      AppColors.burgundyLight,
-      AppColors.turquoiseLight,
-      AppColors.walnutLight,
-    ];
-    final headwearColors = [
-      AppColors.walnutDark,
-      AppColors.ivoryDark,
-      AppColors.ivory,
-      AppColors.goldDark,
-    ];
-
-    final i = index % 4;
-    canvas.drawCircle(c, r, Paint()..color = bgColors[i]);
-
-    canvas.save();
-    canvas.clipPath(
-      Path()..addOval(Rect.fromCircle(center: c, radius: r - 1.5)),
-    );
-
-    // شانه و قبا
-    final robe = Path()
-      ..moveTo(0, size.height)
-      ..quadraticBezierTo(c.dx, size.height * 0.56, size.width, size.height)
-      ..close();
-    canvas.drawPath(robe, Paint()..color = robeColors[i]);
-
-    // صورت
-    canvas.drawCircle(
-      Offset(c.dx, size.height * 0.45),
-      r * 0.34,
-      Paint()..color = const Color(0xFFEBC8A6),
-    );
-
-    // کلاه/دستار سنتی ایرانی
-    final hat = Rect.fromCenter(
-      center: Offset(c.dx, size.height * 0.28),
-      width: r * 0.85,
-      height: r * 0.42,
-    );
-    canvas.drawOval(hat, Paint()..color = headwearColors[i]);
-
-    canvas.restore();
-
-    // حلقه طلایی/تیمی بیرونی
-    canvas.drawCircle(
-      c,
-      r - 1,
-      Paint()
-        ..color = ringColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _MiniatureAvatarPainter oldDelegate) =>
-      oldDelegate.index != index || oldDelegate.ringColor != ringColor;
 }

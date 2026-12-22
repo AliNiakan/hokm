@@ -4,15 +4,30 @@ import 'package:flutter/material.dart';
 import 'package:hokm/core/constants/app_colors.dart';
 import 'package:hokm/features/game/domain/models/playing_card.dart';
 import 'package:hokm/features/game/domain/models/rank.dart';
+import 'package:hokm/features/game/domain/models/suit.dart';
 
-/// سه سبک ظاهری برای پشت کارت‌های بازی
+/// سه سبک ظاهری برای پشت کارت‌های بازی (بر پایه طرح اصلی ۰۳)
 enum CardBackStyle {
   turquoise,
   burgundy,
   gold,
 }
 
-/// ویجت اختصاصی کارت بازی با طراحی لوکس ایرانی و خوانایی بسیار بالا
+/// مسیر فایل نشان سلطنتی هر خال
+String suitAssetPath(Suit suit) {
+  switch (suit) {
+    case Suit.spades:
+      return 'assets/suits/spades.png';
+    case Suit.hearts:
+      return 'assets/suits/hearts.png';
+    case Suit.diamonds:
+      return 'assets/suits/diamonds.png';
+    case Suit.clubs:
+      return 'assets/suits/clubs.png';
+  }
+}
+
+/// ویجت اختصاصی کارت بازی با پشت کارت اصیل ایرانی و صورت کارت بسیار خوانا
 class CardWidget extends StatelessWidget {
   const CardWidget({
     super.key,
@@ -43,7 +58,7 @@ class CardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(width * 0.14);
+    final borderRadius = BorderRadius.circular(width * 0.13);
 
     final Color borderColor;
     final double borderWidth;
@@ -57,28 +72,28 @@ class CardWidget extends StatelessWidget {
       borderColor = AppColors.gold;
       borderWidth = 2.3;
     } else if (isTrump && faceUp) {
-      borderColor = AppColors.gold.withValues(alpha: 0.72);
+      borderColor = AppColors.gold;
       borderWidth = 1.6;
     } else {
-      borderColor = AppColors.walnut.withValues(alpha: 0.45);
+      borderColor = AppColors.walnut.withValues(alpha: 0.50);
       borderWidth = 1.1;
     }
 
     final shadows = <BoxShadow>[
       BoxShadow(
-        color: Colors.black.withValues(alpha: isSelected ? 0.5 : 0.3),
-        blurRadius: isSelected ? 14 : 6,
+        color: Colors.black.withValues(alpha: isSelected ? 0.52 : 0.34),
+        blurRadius: isSelected ? 14 : 7,
         offset: Offset(0, isSelected ? 8 : 3),
       ),
       if (isHint)
         BoxShadow(
-          color: AppColors.gold.withValues(alpha: 0.55),
+          color: AppColors.gold.withValues(alpha: 0.6),
           blurRadius: 14,
           spreadRadius: 1,
         ),
       if (isWinningHighlight)
         BoxShadow(
-          color: AppColors.emeraldWin.withValues(alpha: 0.65),
+          color: AppColors.emeraldWin.withValues(alpha: 0.7),
           blurRadius: 16,
           spreadRadius: 2,
         ),
@@ -86,7 +101,7 @@ class CardWidget extends StatelessWidget {
 
     final content = AnimatedOpacity(
       duration: const Duration(milliseconds: 160),
-      opacity: (!faceUp || isPlayable) ? 1.0 : 0.48,
+      opacity: (!faceUp || isPlayable) ? 1.0 : 0.46,
       child: Container(
         width: width,
         height: height,
@@ -111,14 +126,15 @@ class CardWidget extends StatelessWidget {
   }
 
   Widget _buildFace() {
-    final suitColor = card.suit.isRed ? AppColors.cardRed : AppColors.cardBlack;
+    final suitColor = card.suit.isRed ? AppColors.cardRed : AppColors.deepTealDark;
     final isCourt = card.rank.strength >= Rank.jack.strength;
-    final rankFontSize = (width * 0.25).clamp(11.0, 22.0);
-    final cornerSuitSize = (width * 0.19).clamp(9.0, 16.0);
-    final centerSuitSize = (width * 0.42).clamp(18.0, 38.0);
+    final rankFontSize = (width * 0.24).clamp(11.0, 21.0);
+    final cornerIconSize = (width * 0.20).clamp(10.0, 18.0);
+    final centerIconSize = (width * 0.48).clamp(24.0, 44.0);
+    final asset = suitAssetPath(card.suit);
 
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -130,26 +146,26 @@ class CardWidget extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // قاب تزئینی داخلی ظریف
+          // قاب دوتایی طلایی ظریف بدون برخورد با اعداد گوشه
           Positioned.fill(
             child: Padding(
-              padding: EdgeInsets.all(width * 0.055),
+              padding: EdgeInsets.all(width * 0.048),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(width * 0.09),
+                  borderRadius: BorderRadius.circular(width * 0.085),
                   border: Border.all(
-                    color: (isTrump ? AppColors.gold : AppColors.walnut)
-                        .withValues(alpha: isCourt ? 0.45 : 0.20),
-                    width: isCourt ? 1.1 : 0.7,
+                    color: (isTrump ? AppColors.gold : AppColors.goldDark)
+                        .withValues(alpha: isCourt ? 0.62 : 0.34),
+                    width: isCourt ? 1.2 : 0.85,
                   ),
                 ),
               ),
             ),
           ),
-          // گوشه بالا-چپ (مقدار و خال)
+          // گوشه بالا-چپ (مقدار فارسی و نشان سلطنتی خال)
           Positioned(
-            top: height * 0.055,
-            left: width * 0.09,
+            top: height * 0.06,
+            left: width * 0.085,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -163,21 +179,20 @@ class CardWidget extends StatelessWidget {
                     height: 1.0,
                   ),
                 ),
-                Text(
-                  card.suit.symbol,
-                  style: TextStyle(
-                    fontSize: cornerSuitSize,
-                    color: suitColor,
-                    height: 1.05,
-                  ),
+                const SizedBox(height: 1),
+                Image.asset(
+                  asset,
+                  width: cornerIconSize,
+                  height: cornerIconSize,
+                  fit: BoxFit.contain,
                 ),
               ],
             ),
           ),
           // گوشه پایین-راست (معکوس)
           Positioned(
-            bottom: height * 0.055,
-            right: width * 0.09,
+            bottom: height * 0.06,
+            right: width * 0.085,
             child: Transform.rotate(
               angle: math.pi,
               child: Column(
@@ -189,56 +204,55 @@ class CardWidget extends StatelessWidget {
                       fontFamily: 'Vazirmatn',
                       fontSize: rankFontSize * 0.85,
                       fontWeight: FontWeight.w700,
-                      color: suitColor.withValues(alpha: 0.85),
+                      color: suitColor.withValues(alpha: 0.88),
                       height: 1.0,
                     ),
                   ),
-                  Text(
-                    card.suit.symbol,
-                    style: TextStyle(
-                      fontSize: cornerSuitSize * 0.85,
-                      color: suitColor.withValues(alpha: 0.85),
-                      height: 1.05,
-                    ),
+                  const SizedBox(height: 1),
+                  Image.asset(
+                    asset,
+                    width: cornerIconSize * 0.86,
+                    height: cornerIconSize * 0.86,
+                    fit: BoxFit.contain,
                   ),
                 ],
               ),
             ),
           ),
-          // نماد مرکزی خوانا
+          // نشان سلطنتی مرکزی
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (isCourt)
-                  Icon(
-                    Icons.auto_awesome,
-                    size: width * 0.14,
-                    color: AppColors.goldDark.withValues(alpha: 0.75),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 2),
+                    child: Image.asset(
+                      'assets/suits/trump.png',
+                      width: (width * 0.28).clamp(13.0, 24.0),
+                      height: (width * 0.22).clamp(10.0, 19.0),
+                      fit: BoxFit.contain,
+                    ),
                   ),
-                Text(
-                  card.suit.symbol,
-                  style: TextStyle(
-                    fontSize: centerSuitSize,
-                    color: suitColor,
-                    height: 1.0,
-                  ),
+                Image.asset(
+                  asset,
+                  width: centerIconSize,
+                  height: centerIconSize,
+                  fit: BoxFit.contain,
                 ),
               ],
             ),
           ),
-          // نشان کوچک طلایی برای کارت حکم
+          // نشان تاج حکم در گوشه بالا-راست کارت حکم
           if (isTrump)
             Positioned(
-              top: height * 0.06,
-              right: width * 0.09,
-              child: Container(
-                width: (width * 0.13).clamp(6.0, 10.0),
-                height: (width * 0.13).clamp(6.0, 10.0),
-                decoration: const BoxDecoration(
-                  color: AppColors.gold,
-                  shape: BoxShape.circle,
-                ),
+              top: height * 0.055,
+              right: width * 0.08,
+              child: Image.asset(
+                'assets/suits/trump.png',
+                width: (width * 0.22).clamp(11.0, 18.0),
+                height: (width * 0.22).clamp(11.0, 18.0),
+                fit: BoxFit.contain,
               ),
             ),
         ],
@@ -247,82 +261,23 @@ class CardWidget extends StatelessWidget {
   }
 
   Widget _buildBack() {
-    return CustomPaint(
-      painter: _CardBackPainter(style: backStyle),
+    final image = Image.asset(
+      'assets/cards/card_back_03.png',
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
     );
-  }
-}
 
-class _CardBackPainter extends CustomPainter {
-  _CardBackPainter({required this.style});
-
-  final CardBackStyle style;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Color baseColor;
-    final Color accentColor;
-    switch (style) {
-      case CardBackStyle.turquoise:
-        baseColor = AppColors.deepTeal;
-        accentColor = AppColors.turquoise;
-      case CardBackStyle.burgundy:
-        baseColor = AppColors.burgundyDark;
-        accentColor = AppColors.burgundy;
-      case CardBackStyle.gold:
-        baseColor = AppColors.walnutDark;
-        accentColor = AppColors.walnutLight;
+    if (backStyle == CardBackStyle.turquoise) {
+      return image;
     }
 
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = baseColor,
-    );
+    final tint = backStyle == CardBackStyle.burgundy
+        ? AppColors.burgundy.withValues(alpha: 0.42)
+        : AppColors.gold.withValues(alpha: 0.28);
 
-    final inset = size.width * 0.1;
-    final innerRect = Rect.fromLTWH(
-      inset,
-      inset,
-      size.width - inset * 2,
-      size.height - inset * 2,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(innerRect, Radius.circular(size.width * 0.06)),
-      Paint()..color = accentColor,
-    );
-
-    final goldPen = Paint()
-      ..color = AppColors.gold.withValues(alpha: 0.78)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(innerRect, Radius.circular(size.width * 0.06)),
-      goldPen,
-    );
-
-    // لوزی مرکزی ایرانی
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final rx = innerRect.width * 0.38;
-    final ry = innerRect.height * 0.28;
-    final diamond = Path()
-      ..moveTo(cx, cy - ry)
-      ..lineTo(cx + rx, cy)
-      ..lineTo(cx, cy + ry)
-      ..lineTo(cx - rx, cy)
-      ..close();
-    canvas.drawPath(diamond, Paint()..color = baseColor);
-    canvas.drawPath(diamond, goldPen);
-
-    canvas.drawCircle(
-      Offset(cx, cy),
-      size.width * 0.08,
-      Paint()..color = AppColors.gold,
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(tint, BlendMode.srcATop),
+      child: image,
     );
   }
-
-  @override
-  bool shouldRepaint(covariant _CardBackPainter oldDelegate) =>
-      oldDelegate.style != style;
 }
